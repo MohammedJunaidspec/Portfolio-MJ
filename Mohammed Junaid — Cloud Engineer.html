@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Mohammed Junaid — Cloud Engineer</title>
+<meta name="claude:search" content="A bright sky-themed personal portfolio website for a cloud engineer, with drifting parallax clouds over a city skyline at sunrise and a starry night version. Visitors swipe through skills and projects, watch a disaster-recovery map and a security-score gauge animate, follow a career journey line, and copy contact details. Similar to a developer portfolio or online resume."/>
+<meta name="description" content="Mohammed Junaid — Cloud Engineer in Riyadh. Azure, OCI, Linux, VMware and observability. OCI Architect Associate certified. Iqama transferable, immediate notice."/>
+<meta property="og:title" content="Mohammed Junaid — Cloud Engineer · Azure · OCI · Linux"/>
+<meta property="og:description" content="Cloud Engineer in Riyadh. OCI Architect Associate. Azure, OCI, Linux, VMware, SolarWinds and Dynatrace."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet"/>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f8ff,#060f22);--card:light-dark(#ffffff,#0d1b36);--ink:light-dark(#0b1a30,#eaf2ff);--mut:light-dark(#4b5e7a,#a4b6d3);--line:light-dark(#dbe6f5,#1d3158);--blue:light-dark(#1f6fe5,#5aa8ff);--sand:light-dark(#f2a93b,#f6c05c);--coral:light-dark(#ff5a36,#ff7a59);--h1:light-dark(#2a7af0,#020817);--h2:light-dark(#7cc4ff,#0b1f4d);--h3:light-dark(#ffe0ad,#3a2a5e);--cloud:light-dark(rgba(255,255,255,.95),rgba(170,190,230,.16));--city:light-dark(#0f2a52,#02060f);--star:light-dark(0,1);--H:'Outfit',system-ui,sans-serif;--B:'DM Sans',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 var(--B);overflow-x:clip}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sand);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+section{padding:96px 0}
+h2{font:700 clamp(32px,4.6vw,50px)/1.05 var(--H);letter-spacing:-1px;margin-bottom:14px}
+.sub{color:var(--mut);max-width:620px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 24px;border-radius:99px;font:600 16px var(--H);text-decoration:none;border:0;cursor:pointer;transition:box-shadow .25s,background .25s}
+.btn.p{background:var(--coral);color:#fff;box-shadow:0 10px 30px -8px var(--coral)}
+.btn.g{background:light-dark(rgba(255,255,255,.55),rgba(255,255,255,.12));color:var(--hi,#fff);border:1.5px solid light-dark(rgba(11,26,48,.25),rgba(255,255,255,.6));backdrop-filter:blur(8px)}
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+.rv.on{opacity:1;transform:none}
+#curtain{position:fixed;inset:0;z-index:120;pointer-events:none;overflow:hidden;--c:light-dark(#ffffff,#0a1530)}
+.cw{position:absolute;top:-20%;bottom:-20%;width:64%;background:var(--c);transition:transform 1.2s cubic-bezier(.7,0,.2,1)}
+.cw.l{left:-8%;border-radius:0 50% 50% 0/0 30% 30% 0;box-shadow:60px -180px 0 40px var(--c),40px 120px 0 30px var(--c)}
+.cw.r{right:-8%;border-radius:50% 0 0 50%/30% 0 0 30%;box-shadow:-60px 160px 0 40px var(--c),-40px -120px 0 30px var(--c)}
+#curtain p{position:absolute;inset:0;display:grid;place-content:center;text-align:center;font:800 clamp(30px,5vw,56px)/1.1 var(--H);color:var(--blue);transition:opacity .5s,transform .8s}
+#curtain p small{display:block;font:500 15px var(--B);color:var(--mut);margin-top:8px}
+#curtain.open .l{transform:translateX(-110%)}#curtain.open .r{transform:translateX(110%)}#curtain.open p{opacity:0;transform:scale(1.15)}
+#cur{position:fixed;left:0;top:0;z-index:95;width:38px;height:38px;margin:-19px 0 0 -19px;border:2px solid var(--blue);border-radius:50%;pointer-events:none;display:grid;place-items:center;opacity:0;transition:width .25s,height .25s,margin .25s,background .25s,opacity .3s}
+#cur span{font:700 11px var(--H);color:#fff;opacity:0;transition:opacity .2s;text-transform:lowercase}
+#cur.big{width:70px;height:70px;margin:-35px 0 0 -35px;background:color-mix(in srgb,var(--blue) 85%,transparent);border-color:transparent}
+#cur.big span{opacity:1}#cur.hov{width:56px;height:56px;margin:-28px 0 0 -28px;background:color-mix(in srgb,var(--blue) 12%,transparent)}
+#cur.down{width:28px;height:28px;margin:-14px 0 0 -14px}
+#dot{position:fixed;left:0;top:0;z-index:96;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:var(--coral);pointer-events:none;opacity:0}
+.fine #cur,.fine #dot{opacity:1}
+#toast{position:fixed;left:50%;bottom:28px;z-index:110;opacity:0;transform:translate(-50%,calc(100% + 60px));padding:12px 20px;border-radius:99px;background:var(--ink);color:var(--bg);font:600 15px var(--H);box-shadow:0 20px 40px -15px rgba(0,0,0,.5);transition:transform .45s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+.btn,.tabs button,.arrows button,.knob,.kb{position:relative;overflow:hidden}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.25;transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.links{position:relative}.links a{position:relative;z-index:1}
+#pill{position:absolute;top:0;height:100%;left:0;width:0;border-radius:99px;background:color-mix(in srgb,var(--blue) 13%,transparent);transition:left .45s cubic-bezier(.3,1.4,.5,1),width .45s cubic-bezier(.3,1.4,.5,1),opacity .3s;opacity:0;z-index:0}
+@media(min-width:901px){.links a:hover,.links a.on{background:transparent}}
+@media(max-width:900px){#pill{display:none}}
+.slide{position:relative;height:64px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);overflow:hidden;margin-top:6px;touch-action:none;user-select:none}
+.sfill{position:absolute;left:0;top:0;bottom:0;width:64px;border-radius:99px;background:rgba(255,255,255,.28)}
+.stxt{position:absolute;inset:0;display:grid;place-items:center;font:600 16px var(--H);color:#fff;letter-spacing:.2px;background:linear-gradient(90deg,rgba(255,255,255,.82) 0,#fff 20%,rgba(255,255,255,.82) 40%) 0 0/250% 100% text;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shim 2.4s linear infinite}
+@keyframes shim{from{background-position:120% 0}to{background-position:-120% 0}}
+.knob{position:absolute;left:5px;top:5px;width:54px;height:54px;border-radius:50%;border:0;background:#fff;color:#1f6fe5;font-size:22px;cursor:grab;box-shadow:0 8px 20px -6px rgba(0,0,0,.35);transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+.knob.drag{transition:none;cursor:grabbing}
+.smsg{font-size:14px;min-height:1.4em;opacity:.95}
+.kb{border:0;background:none;color:var(--blue);font:500 14px var(--B);cursor:pointer;padding:6px 4px;min-height:44px}
+#help{position:fixed;inset:0;z-index:85;display:grid;place-items:center;padding:20px}
+#help[hidden]{display:none}
+.hbk{position:absolute;inset:0;background:rgba(4,12,30,.45);backdrop-filter:blur(6px)}
+.hbox{position:relative;width:min(560px,100%);background:var(--card);border-radius:26px;padding:28px;box-shadow:0 40px 80px -30px rgba(0,0,0,.5);animation:pop .4s cubic-bezier(.2,.9,.3,1.3)}
+.hbox h3{font:700 24px var(--H);margin-bottom:16px}
+.hg{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;font-size:15px;color:var(--mut);margin-bottom:20px}
+.hg span{color:var(--ink);font-weight:500}
+kbd{display:inline-block;min-width:26px;text-align:center;font:600 13px var(--B);padding:3px 7px;border-radius:7px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media (prefers-reduced-motion:reduce){#curtain{display:none}#cur,#dot{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="curtain" aria-hidden="true"><div class="cw l"></div><div class="cw r"></div><p>Mohammed Junaid<small>cloud engineer · riyadh</small></p></div>
+
+<!-- NAV -->
+<style>
+#nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:50;width:min(1160px,calc(100% - 24px));display:flex;align-items:center;gap:12px;padding:8px 8px 8px 20px;border-radius:99px;background:color-mix(in srgb,var(--card) 78%,transparent);backdrop-filter:blur(18px);border:1px solid var(--line);box-shadow:0 10px 40px -20px rgba(10,30,70,.4);transition:transform .35s}
+#nav.hide{transform:translate(-50%,-90px)}
+.logo{font:800 20px var(--H);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:8px}
+.logo i{width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--sand));display:grid;place-items:center;color:#fff;font:800 14px var(--H);font-style:normal}
+.links{display:flex;gap:2px}
+.links a{font:500 15px var(--B);text-decoration:none;color:var(--mut);padding:10px 14px;border-radius:99px;transition:background .2s,color .2s}
+.links a:hover,.links a.on{background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue)}
+#nav .btn{min-height:44px;padding:0 18px;font-size:15px}
+.menu{display:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+#plane{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--blue),var(--sand),var(--coral))}
+@media(max-width:900px){.links{display:none;position:absolute;top:62px;left:0;right:0;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:10px}.links.open{display:flex}.links a{padding:14px}.menu{display:block}#nav .btn{display:none}}
+</style>
+<div id="plane"></div>
+<nav id="nav">
+  <a class="logo" href="#home"><i>MJ</i>Junaid</a>
+  <div class="links" id="links"><span id="pill" aria-hidden="true"></span><a href="#about">About</a><a href="#skills">Skills</a><a href="#journey">Journey</a><a href="#projects">Projects</a><a href="#certs">Certifications</a><a href="#contact">Contact</a></div>
+  <a class="btn p mag" href="#contact">Hire me</a>
+  <button class="menu" id="menu" aria-label="Menu">☰</button>
+</nav>
+
+<!-- HERO -->
+<style>
+#home{--hi:light-dark(#0b1a30,#fff);position:relative;min-height:100svh;padding:0;overflow:hidden;background:linear-gradient(180deg,var(--h1) 0%,var(--h2) 55%,var(--h3) 100%);color:var(--hi);display:flex;align-items:center}
+.stars{position:absolute;inset:0;opacity:var(--star);background-image:radial-gradient(1.5px 1.5px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 32% 8%,#fff,transparent),radial-gradient(1.5px 1.5px at 58% 22%,#fff,transparent),radial-gradient(1px 1px at 76% 12%,#fff,transparent),radial-gradient(1.2px 1.2px at 88% 30%,#fff,transparent),radial-gradient(1px 1px at 45% 35%,#fff,transparent),radial-gradient(1.4px 1.4px at 22% 40%,#fff,transparent),radial-gradient(1px 1px at 67% 5%,#fff,transparent);animation:tw 4s ease-in-out infinite alternate}
+@keyframes tw{to{opacity:calc(var(--star)*.5)}}
+.sun{position:absolute;right:12%;bottom:24%;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,light-dark(#fff3c4,#e9eefc) 0 35%,light-dark(rgba(255,214,120,.55),rgba(200,215,255,.2)) 36%,transparent 70%);filter:blur(1px);animation:rise 9s ease-in-out infinite alternate}
+@keyframes rise{to{transform:translateY(-18px)}}
+.layer{position:absolute;inset:0;pointer-events:none;transition:transform .25s ease-out}
+.cl{position:absolute;fill:var(--cloud);animation:drift linear infinite}
+.sun{inset:auto;right:9%;top:16%;border:0;padding:0;cursor:grab;pointer-events:auto;touch-action:none;transition:translate .7s cubic-bezier(.3,1.5,.5,1)}
+.sun.drag{transition:none;cursor:grabbing}
+.hint{position:absolute;right:calc(9% + 52px);top:calc(16% + 214px);pointer-events:none;font:600 14px var(--H);padding:7px 14px;border-radius:99px;background:var(--card);color:var(--ink);box-shadow:0 10px 30px -10px rgba(0,0,0,.35);opacity:0;transition:opacity .5s;animation:bob 1.6s ease-in-out infinite}
+.hint.on{opacity:1}
+@keyframes bob{50%{translate:0 -8px}}
+.jet{position:absolute;top:21%;left:0;width:30px;color:light-dark(#fff,#cfdcff);animation:jet 26s linear infinite;animation-delay:4s;opacity:0;pointer-events:none;z-index:1}
+.jet svg{width:30px;transform:rotate(-90deg)}
+.jet::after{content:'';position:absolute;left:30px;top:50%;width:240px;height:2px;margin-top:-1px;background:linear-gradient(90deg,light-dark(rgba(255,255,255,.9),rgba(207,220,255,.5)),transparent)}
+@keyframes jet{0%{transform:translate(110vw,0);opacity:1}45%{transform:translate(-40vw,-40px);opacity:1}46%,100%{opacity:0;transform:translate(-40vw,-40px)}}
+.puff{position:absolute;width:120px;fill:var(--cloud);pointer-events:none;z-index:1;filter:drop-shadow(0 8px 16px rgba(10,40,90,.15))}
+.tip{margin-top:18px;font:500 14px var(--B);opacity:.8}
+.tip kbd{font:600 12px var(--B);padding:2px 7px;border-radius:6px;border:1px solid currentColor}
+.city.layer{inset:auto;left:0;right:0;bottom:-2px;height:clamp(150px,20vw,270px)}
+@keyframes drift{from{transform:translateX(-30vw)}to{transform:translateX(130vw)}}
+.city{position:absolute;left:0;right:0;bottom:-2px;width:100%;height:auto;fill:var(--city)}
+.city .win{fill:light-dark(#ffd88a,#ffcf6b);opacity:0;transition:opacity 1s}
+:root:not([data-theme=light]) .city .win{opacity:.0}
+.hero{position:relative;z-index:2;pointer-events:none;padding:130px 24px 260px;max-width:1200px;margin:0 auto;width:100%}
+.badge{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:99px;background:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.12));border:1px solid light-dark(rgba(11,26,48,.15),rgba(255,255,255,.4));backdrop-filter:blur(10px);font:500 15px var(--B);margin-bottom:22px}
+.badge b{width:9px;height:9px;border-radius:50%;background:#3dff9a;box-shadow:0 0 0 0 rgba(61,255,154,.7);animation:ping 1.8s infinite}
+@keyframes ping{70%{box-shadow:0 0 0 10px rgba(61,255,154,0)}100%{box-shadow:0 0 0 0 rgba(61,255,154,0)}}
+.hname{font:800 clamp(52px,9vw,118px)/.95 var(--H);letter-spacing:-3px;text-shadow:0 8px 40px light-dark(rgba(255,255,255,.5),rgba(10,40,90,.35))}
+.hero>*{pointer-events:auto;width:fit-content;max-width:100%}
+.hname .w{display:inline-block;white-space:nowrap}
+.hname .ch{display:inline-block;opacity:0;transform:translateY(60%) rotate(6deg);animation:up .9s cubic-bezier(.2,.9,.2,1) forwards;transition:transform .35s cubic-bezier(.3,1.7,.5,1),color .3s;cursor:default}
+@keyframes up{to{opacity:1;transform:none}}
+.hrole{font:600 clamp(18px,2.2vw,24px) var(--H);margin:18px 0 6px;min-height:1.4em}
+.hrole em{font-style:normal;color:light-dark(#d1401f,#ffd27a);border-right:3px solid currentColor;padding-right:4px;animation:car .8s step-end infinite}
+@keyframes car{50%{border-color:transparent}}
+.hsum{max-width:560px;font-size:18px;font-weight:500;margin-bottom:30px;text-shadow:0 1px 12px light-dark(rgba(255,255,255,.7),rgba(10,40,90,.35))}
+.hcta{display:flex;flex-wrap:wrap;gap:12px}
+.scrollhint{position:absolute;left:50%;bottom:76px;z-index:3;transform:translateX(-50%);color:#fff;filter:drop-shadow(0 1px 6px rgba(0,0,0,.4));font:500 13px var(--B);display:flex;flex-direction:column;align-items:center;gap:6px;opacity:.85;text-decoration:none}
+.scrollhint i{width:24px;height:38px;border:2px solid #fff;border-radius:14px;position:relative}
+.scrollhint i::after{content:'';position:absolute;left:50%;top:7px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:wheel 1.6s infinite}
+@keyframes wheel{to{transform:translateY(12px);opacity:0}}
+</style>
+<section id="home">
+  <div class="stars"></div>
+  <div class="layer" data-d="6"><button class="sun" id="sun" type="button" aria-label="Switch day and night: drag the sun down, tap it, or press T" data-cursor="drag"></button><span class="hint" id="hint">drag me ↓</span></div>
+  <div class="jet" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div>
+  <div class="layer" data-d="14" id="cl1"></div>
+  <div class="layer" data-d="28" id="cl2"></div>
+  <svg class="city layer" data-d="4" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <path d="M0 260V200h40v-30h30v30h25v-55h40v55h20v-20h35v20h30v-70h22v70h30v-40h45v40h25v-25h30v25h20v-90h18v-14h12v14h18v90h40v-50h30v50h30v-30h40v30h25v-60h50v60h22v-35h30v35h40V150h12l8-14 8 14h12v110"/>
+    <!-- Kingdom Centre style tower -->
+    <path d="M760 260V60c0-25 18-46 40-52 22 6 40 27 40 52v200h-14V70c0-14-11-26-26-30-15 4-26 16-26 30v190z"/>
+    <path d="M790 120h20v140h-20z"/>
+    <!-- Faisaliah style tower -->
+    <path d="M960 260l40-170 40 170z"/><circle cx="1000" cy="128" r="12"/><path d="M997 70h6v30h-6z"/>
+    <path d="M1060 260v-80h40v80h25v-50h35v50h30v-110h28v110h30v-40h40v40h30v-70h30v70h30v-25h35v25h27v60H0z"/>
+    <g class="win" id="wins"></g>
+  </svg>
+  <div class="hero">
+    <div class="badge"><b></b>Open to work · Riyadh, Saudi Arabia</div>
+    <h1 class="hname" aria-label="Mohammed Junaid"><span class="w" aria-hidden="true">Mohammed</span><br/><span class="w" aria-hidden="true">Junaid</span></h1>
+    <p class="hrole">Cloud Engineer · <em id="type">Azure</em></p>
+    <p class="hsum">I set up cloud networks, virtual machines, storage, access control, backup and monitoring on Microsoft Azure and Oracle Cloud, and write clear technical documentation along the way.</p>
+    <div class="hcta"><a class="btn p mag" href="#projects">See my projects →</a><a class="btn g mag" href="#contact">Get in touch</a></div>
+    <p class="tip">Try it: tap the sky · drag the sun · press <kbd>?</kbd></p>
+  </div>
+  <a class="scrollhint" href="#about"><i></i>scroll</a>
+</section>
+
+<!-- FACT STRIP -->
+<style>
+.facts{position:relative;z-index:3;margin-top:-48px}
+.fg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 60px -30px rgba(10,40,90,.35);overflow:hidden}
+.f{padding:26px 22px;border-right:1px solid var(--line)}
+.f:last-child{border-right:0}
+.f b{display:block;font:800 clamp(30px,3.6vw,42px)/1 var(--H);color:var(--blue)}
+.f span{font-size:15px;color:var(--mut)}
+@media(max-width:760px){.fg{grid-template-columns:repeat(2,minmax(0,1fr))}.f:nth-child(2){border-right:0}.f:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+</style>
+<div class="wrap facts">
+  <div class="fg rv">
+    <div class="f"><b data-n="1" data-s="+ yr">0</b><span>hands-on cloud experience</span></div>
+    <div class="f"><b data-n="2">0</b><span>Oracle OCI certifications</span></div>
+    <div class="f"><b data-n="6">0</b><span>hands-on projects</span></div>
+    <div class="f"><b>Now</b><span>immediate notice · iqama transferable</span></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<style>
+.ab{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:56px;align-items:center}
+.ab p{color:var(--mut);margin-bottom:16px}.ab p b{color:var(--ink)}
+.orbit{position:relative;aspect-ratio:1;max-width:440px;width:100%;margin:0 auto}
+.ring{position:absolute;inset:0;border:1.5px dashed var(--line);border-radius:50%;animation:spin 40s linear infinite}
+.ring.r2{inset:16%;animation-duration:28s;animation-direction:reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+.core{position:absolute;inset:32%;border-radius:50%;background:linear-gradient(135deg,var(--blue),var(--sand));display:grid;place-items:center;color:#fff;font:800 clamp(26px,4vw,40px) var(--H);box-shadow:0 20px 60px -15px var(--blue)}
+.pl{position:absolute;padding:10px 16px;border-radius:99px;background:var(--card);border:1px solid var(--line);font:600 15px var(--H);box-shadow:0 10px 30px -12px rgba(10,40,90,.35);cursor:grab;touch-action:none;user-select:none;animation:bob 4s ease-in-out infinite}
+.pl:active{cursor:grabbing}
+.orbit{overflow:clip}
+#graph{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#graph.drag{cursor:grabbing}
+.gcap{text-align:center;font-size:14px;color:var(--mut);margin-top:6px}
+.probe{position:absolute;width:0;height:0;overflow:hidden}
+@media(max-width:900px){.ab{grid-template-columns:1fr}}
+</style>
+<section id="about">
+  <div class="wrap ab">
+    <div class="rv">
+      <h2>Cloud engineer who documents everything</h2>
+      <p>I'm a cloud professional with <b>1+ year of hands-on experience</b> in <b>Microsoft Azure, Oracle Cloud (OCI) and Linux</b>. I spent a year at <b>TECHVISIONS</b> supporting cloud setups, applying IAM and governance, troubleshooting, and writing the guides and lab notes that teams follow.</p>
+      <p>Right now I'm part of a team on a <b>real-time observability project</b>, learning to monitor servers and networks with <b>SolarWinds and Dynatrace</b>.</p>
+      <p>I'm <b>OCI Architect Associate</b> certified, based in Riyadh with a transferable iqama, and ready to start immediately in a Cloud Engineer, Cloud Support or Cloud Operations role.</p>
+    </div>
+    <div class="rv">
+      <div class="orbit" id="orbit" role="img" aria-label="Skill network around Cloud: Azure, OCI, Linux, VMware, Terraform, Dynatrace, SolarWinds, Bash, IAM, Networking and Backup. Nodes can be dragged and thrown." data-cursor="drag">
+        <div class="ring"></div><div class="ring r2"></div>
+        <canvas id="graph"></canvas>
+      </div>
+      <p class="gcap">Grab a node and throw it. It springs back.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS (swipeable tabs) -->
+<style>
+#skills{background:linear-gradient(180deg,transparent,color-mix(in srgb,var(--blue) 7%,transparent))}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;margin-top:30px;scrollbar-width:none}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--mut);font:600 15px var(--H);cursor:pointer;transition:all .25s}
+.tabs button[aria-selected=true]{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 10px 24px -10px var(--blue)}
+.panel{margin-top:16px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:34px;min-height:230px;touch-action:pan-y;position:relative;overflow:hidden}
+.panel h3{font:700 26px var(--H);margin-bottom:6px}
+.panel>p{color:var(--mut);margin-bottom:20px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips span{padding:10px 16px;border-radius:14px;background:color-mix(in srgb,var(--blue) 9%,var(--card));border:1px solid var(--line);font:500 16px var(--B);opacity:0;transform:translateY(12px) scale(.96);animation:pop .45s cubic-bezier(.2,.9,.3,1.3) forwards}
+@keyframes pop{to{opacity:1;transform:none}}
+.swipe{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font-size:14px;color:var(--mut)}
+.dots{display:flex;gap:6px}.dots i{width:8px;height:8px;border-radius:99px;background:var(--line);transition:width .3s,background .3s}.dots i.on{width:26px;background:var(--blue)}
+</style>
+<section id="skills">
+  <div class="wrap">
+    <h2 class="rv">Skills</h2>
+    <p class="sub rv">Pick a category, or swipe the card left and right.</p>
+    <div class="tabs rv" id="tabs" role="tablist"></div>
+    <div class="panel rv" id="panel" role="tabpanel"></div>
+    <div class="swipe"><span>← swipe →</span><div class="dots" id="dots"></div></div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<style>
+.jr{position:relative;margin-top:44px;padding-left:64px}
+.jline{position:absolute;left:22px;top:0;bottom:0;width:4px;border-radius:4px;background:var(--line)}
+.jfill{position:absolute;left:0;top:0;width:100%;height:0;border-radius:4px;background:linear-gradient(180deg,var(--blue),var(--sand),var(--coral))}
+.jplane{position:absolute;left:-14px;top:0;width:32px;height:32px;color:var(--coral);transform:translateY(-50%) rotate(90deg);transition:top .1s linear}
+.st{position:relative;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 26px;margin-bottom:22px}
+.st::before{content:'';position:absolute;left:-50px;top:30px;width:16px;height:16px;border-radius:50%;background:var(--card);border:4px solid var(--line);transition:border-color .4s,transform .4s}
+.st.lit::before{border-color:var(--blue);transform:scale(1.2)}
+.st small{font:700 14px var(--H);color:var(--coral);text-transform:none}
+.st h3{font:700 22px/1.25 var(--H);margin:4px 0}
+.st .w{color:var(--blue);font-weight:500;font-size:15px}
+.st ul{margin-top:12px;padding-left:20px;color:var(--mut)}
+.st li{margin-bottom:6px}
+</style>
+<section id="journey">
+  <div class="wrap">
+    <h2 class="rv">Journey</h2>
+    <p class="sub rv">Scroll and the plane follows the path.</p>
+    <div class="jr" id="jr">
+      <div class="jline"><div class="jfill" id="jfill"></div><svg class="jplane" id="jplane" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div>
+      <div class="st rv"><small>2025</small><h3>B.Com (Computer)</h3><div class="w">Visionary Degree College, Hyderabad · CGPA 7.64</div></div>
+      <div class="st rv"><small>Jul 2025 – Aug 2026 · 1+ year</small><h3>Cloud Enablement Support</h3><div class="w">TECHVISIONS, Riyadh (remote from Hyderabad)</div>
+        <ul><li>Supported cloud infrastructure setup across compute, storage and networking in IaaS, PaaS and SaaS models.</li><li>Applied IAM, security controls and cloud governance frameworks.</li><li>Assisted with cloud monitoring, operational support and day-to-day troubleshooting.</li><li>Prepared technical documentation, step-by-step guides and lab notes for cloud setups.</li></ul></div>
+      <div class="st rv"><small>Certified</small><h3>OCI Architect Associate &amp; OCI Foundations Associate</h3><div class="w">Oracle · plus additional OCI learning badges</div></div>
+      <div class="st rv"><small>Now</small><h3>Real-time observability team project</h3><div class="w">SolarWinds · Dynatrace</div>
+        <ul><li>Monitoring servers, networks and cloud services as part of a team.</li><li>Following the team's training plan with weekly progress updates to the team lead.</li></ul></div>
+      <div class="st rv"><small>Next</small><h3>Cloud Engineer · Cloud Support · Cloud Operations in Riyadh</h3><div class="w">Iqama transferable · immediate notice</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS (drag / swipe carousel) -->
+<style>
+#projects{background:var(--card);border-block:1px solid var(--line)}
+.ph{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:52px;height:52px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer;transition:background .2s,color .2s}
+.arrows button:hover{background:var(--blue);color:#fff}
+.track{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;padding:34px 24px 30px;margin:0 -24px;scrollbar-width:none;cursor:grab}
+.track.drag{cursor:grabbing;scroll-snap-type:none}
+.track::-webkit-scrollbar{display:none}
+.pc{flex:none;width:min(420px,84vw);scroll-snap-align:start;border-radius:26px;background:var(--bg);border:1px solid var(--line);padding:28px;display:flex;flex-direction:column;gap:12px;transform-style:preserve-3d;transition:transform .2s ease-out,box-shadow .3s;position:relative;overflow:hidden;user-select:none}
+.pc:hover{box-shadow:0 30px 60px -30px rgba(10,40,90,.5)}
+.pc::after{content:'';position:absolute;inset:0;background:radial-gradient(400px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.35),transparent 40%);opacity:0;transition:opacity .3s;pointer-events:none}
+.pc:hover::after{opacity:1}
+.pi{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;color:#fff}
+.pi svg{width:28px;height:28px}
+.pc small{font:700 13px var(--H);color:var(--coral)}
+.pc h3{font:700 23px/1.2 var(--H)}
+.pc p{color:var(--mut);font-size:16px}
+.tg{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto}
+.tg span{font:500 13px var(--B);padding:5px 10px;border-radius:99px;border:1px solid var(--line);color:var(--mut)}
+.pbar{height:4px;background:var(--line);border-radius:4px;overflow:hidden;margin-top:6px}
+.pbar i{display:block;height:100%;width:20%;background:var(--blue);border-radius:4px;transition:transform .2s}
+.ghl{font-size:15px;color:var(--mut);margin-top:10px}.ghl a{color:var(--blue);font-weight:500}
+.pc{cursor:pointer}.more{font:600 14px var(--H);color:var(--blue);margin-top:4px}
+#sheet{position:fixed;inset:0;z-index:80;display:flex;align-items:flex-end;justify-content:center}
+#sheet[hidden]{display:none}
+#sbk{position:absolute;inset:0;background:rgba(4,12,30,.45);backdrop-filter:blur(6px);opacity:0;transition:opacity .35s}
+#spanel{position:relative;width:min(720px,100%);max-height:88svh;overflow:auto;background:var(--card);border-radius:30px 30px 0 0;padding:14px 30px 34px;transform:translateY(100%);transition:transform .45s cubic-bezier(.2,.9,.25,1);box-shadow:0 -30px 80px -20px rgba(0,0,0,.4)}
+#sheet.on #sbk{opacity:1}#sheet.on #spanel{transform:none}
+#grab{display:block;width:100%;height:28px;border:0;background:none;cursor:grab;touch-action:none}
+#grab::before{content:'';display:block;margin:0 auto;width:54px;height:6px;border-radius:6px;background:var(--line)}
+#sx{position:absolute;right:18px;top:14px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:22px;cursor:pointer}
+#sbody{display:flex;flex-direction:column;gap:12px}
+#sbody small{font:700 13px var(--H);color:var(--coral)}#sbody h3{font:700 clamp(24px,3vw,30px)/1.15 var(--H)}#sbody p{color:var(--mut)}
+#sbody ul{padding-left:20px;color:var(--ink)}#sbody li{margin-bottom:6px}#sbody .btn{align-self:flex-start;margin-top:8px}
+</style>
+<section id="projects">
+  <div class="wrap">
+    <div class="ph"><div><h2 class="rv">Projects</h2><p class="sub rv">Drag, swipe or use the arrows.</p></div><div class="arrows"><button id="prev" aria-label="Previous project">←</button><button id="next" aria-label="Next project">→</button></div></div>
+    <div class="track" id="track"></div>
+    <div class="pbar"><i id="pbar"></i></div>
+    <p class="ghl">All write-ups on GitHub: <a href="https://github.com/MohammedJunaidspec/cloud-engineer-portfolio" target="_blank" rel="noopener">MohammedJunaidspec/cloud-engineer-portfolio</a></p>
+  </div>
+</section>
+
+<!-- SPOTLIGHT: DR map + hardening gauge -->
+<style>
+.sp{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:22px;margin-top:36px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:28px;overflow:hidden}
+.box h3{font:700 22px var(--H);margin-bottom:4px}
+.box>p{color:var(--mut);font-size:16px;margin-bottom:14px}
+#map{width:100%;height:auto;display:block}
+#map .land{fill:color-mix(in srgb,var(--sand) 22%,var(--card));stroke:color-mix(in srgb,var(--sand) 55%,transparent);stroke-width:1.5}
+#map .sea{fill:color-mix(in srgb,var(--blue) 16%,var(--card))}
+#map .arc{fill:none;stroke:var(--blue);stroke-width:3;stroke-dasharray:8 8;animation:dash 1s linear infinite}
+@keyframes dash{to{stroke-dashoffset:-16}}
+#map .city circle.c{fill:var(--coral)}
+#map .pulse{fill:none;stroke:var(--coral);stroke-width:2;animation:pr 2s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pr{from{transform:scale(1);opacity:1}to{transform:scale(3.2);opacity:0}}
+#map text{font:600 15px var(--H);fill:var(--ink)}
+#map text.s{font:500 12px var(--B);fill:var(--mut)}
+#map .pk{fill:var(--blue)}
+.gauge{display:grid;place-items:center;position:relative;margin:8px auto 0;width:min(240px,100%)}
+.gauge svg{width:100%;height:auto;transform:rotate(-90deg)}
+.gauge circle{fill:none;stroke-width:16;stroke-linecap:round}
+.gauge .bg{stroke:var(--line)}
+.gauge .fg{stroke:url(#gg);stroke-dasharray:565.5;stroke-dashoffset:565.5;transition:stroke-dashoffset 2.2s cubic-bezier(.2,.8,.2,1)}
+.gauge b{position:absolute;font:800 56px var(--H)}
+.gauge b small{font-size:24px}
+.ba{display:flex;justify-content:center;gap:24px;margin-top:12px;font-size:15px;color:var(--mut)}
+.ba strong{color:var(--ink)}
+#replay{display:block;margin:14px auto 0;min-height:44px;padding:0 18px;border-radius:99px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 14px var(--H);cursor:pointer}
+@media(max-width:900px){.sp{grid-template-columns:1fr}}
+</style>
+<section id="spotlight">
+  <div class="wrap">
+    <h2 class="rv">Two projects, up close</h2>
+    <p class="sub rv">An OCI disaster-recovery design and a Linux hardening result.</p>
+    <div class="sp">
+      <div class="box rv">
+        <h3>OCI migration &amp; DR plan</h3>
+        <p>Designed for a Riyadh healthcare company: Riyadh as the primary region, Jeddah as the disaster-recovery region.</p>
+        <svg id="map" viewBox="0 0 600 340" role="img" aria-label="Map: data replicating from Riyadh primary region to Jeddah disaster recovery region">
+          <rect class="sea" x="0" y="0" width="600" height="340" rx="18"/>
+          <path class="land" d="M70 20 L560 20 L580 120 L560 250 L470 320 L300 330 L230 300 L190 240 L150 200 L120 150 L95 90 Z"/>
+          <path id="arcp" class="arc" d="M400 170 Q 300 90 180 215"/>
+          <circle class="pk" r="6"><animateMotion dur="2.4s" repeatCount="indefinite" path="M400 170 Q 300 90 180 215"/></circle>
+          <circle class="pk" r="6" opacity=".5"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite" path="M400 170 Q 300 90 180 215"/></circle>
+          <g class="city"><circle class="pulse" cx="400" cy="170" r="9"/><circle class="c" cx="400" cy="170" r="9"/><text x="418" y="166">Riyadh</text><text class="s" x="418" y="184">primary region</text></g>
+          <g class="city"><circle class="pulse" cx="180" cy="215" r="9" style="animation-delay:1s"/><circle class="c" cx="180" cy="215" r="9"/><text x="70" y="250">Jeddah</text><text class="s" x="70" y="268">DR region</text></g>
+          <text class="s" x="40" y="315">Red Sea</text><text class="s" x="300" y="128">replication</text>
+        </svg>
+        <p style="font-size:13px;margin:10px 0 0">Map is illustrative, not to scale.</p>
+      </div>
+      <div class="box rv" id="hard">
+        <h3>RHEL / CentOS hardening</h3>
+        <p>Hardened a CentOS Stream 9 server with Bash scripts and re-ran the security audit.</p>
+        <div class="gauge"><svg viewBox="0 0 200 200"><defs><linearGradient id="gg"><stop offset="0" stop-color="#ff5a36"/><stop offset=".6" stop-color="#f2a93b"/><stop offset="1" stop-color="#1fbf75"/></linearGradient></defs><circle class="bg" cx="100" cy="100" r="90"/><circle class="fg" id="gfg" cx="100" cy="100" r="90"/></svg><b><span id="gnum">0</span><small>%</small></b></div>
+        <div class="ba"><span>before <strong>61%</strong></span><span>after <strong>100%</strong></span></div>
+        <button id="replay" type="button">↻ Run audit again</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CERTIFICATIONS / EDUCATION / LANGUAGES -->
+<style>
+#certs{background:linear-gradient(180deg,color-mix(in srgb,var(--sand) 10%,transparent),transparent)}
+.cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:36px}
+.cc{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:28px;transition:transform .3s,box-shadow .3s}
+.cc:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(10,40,90,.5)}
+.cc::before{content:'';position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:left .8s}
+.cc:hover::before{left:130%}
+.cc .ic{width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font:800 15px var(--H);color:#fff;background:#e2412c;margin-bottom:16px}
+.cc h3{font:700 20px/1.3 var(--H);margin-bottom:6px}
+.cc p{color:var(--mut);font-size:16px}
+.lang{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.lang span{padding:8px 14px;border-radius:99px;background:color-mix(in srgb,var(--blue) 10%,var(--card));font:500 15px var(--B)}
+@media(max-width:900px){.cg{grid-template-columns:1fr}}
+</style>
+<section id="certs">
+  <div class="wrap">
+    <h2 class="rv">Certifications &amp; education</h2>
+    <div class="cg">
+      <div class="cc rv"><div class="ic">OCI</div><h3>Oracle Cloud Infrastructure Architect Associate</h3><p>Oracle</p></div>
+      <div class="cc rv"><div class="ic">OCI</div><h3>Oracle Cloud Infrastructure Foundations Associate</h3><p>Oracle · plus additional OCI learning badges</p></div>
+      <div class="cc rv"><div class="ic" style="background:var(--blue)">B.Com</div><h3>Bachelor of Commerce (Computer), 2025</h3><p>Visionary Degree College, Hyderabad · CGPA 7.64</p>
+        <div class="lang"><span>English</span><span>Arabic</span><span>Hindi</span><span>Urdu</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<style>
+#contact{position:relative;overflow:hidden;background:linear-gradient(180deg,var(--h1),var(--h2));color:#fff;padding:110px 0 120px}
+#contact .cl{fill:rgba(255,255,255,.22)}
+.cbox{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.cbig{font:800 clamp(40px,6.5vw,80px)/1 var(--H);letter-spacing:-2px;margin-bottom:16px}
+.cbox>div>p{font-size:18px;opacity:.95;max-width:480px}
+.cards{display:grid;gap:12px}
+.ck{display:flex;align-items:center;gap:14px;padding:16px 18px;min-height:64px;border-radius:20px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.4);backdrop-filter:blur(12px);text-decoration:none;color:#fff;transition:background .25s,transform .25s}
+.ck:hover{background:rgba(255,255,255,.26);transform:translateX(6px)}
+.ck b{width:40px;height:40px;flex:none;border-radius:12px;background:#fff;color:#1f6fe5;display:grid;place-items:center;font:800 15px var(--H)}
+.ck span{display:flex;flex-direction:column;overflow-wrap:anywhere;font-weight:500}
+.ck small{opacity:.8;font-size:13px;font-weight:400}
+.ck button{margin-left:auto;flex:none;min-height:40px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:600 13px var(--H);cursor:pointer}
+@media(max-width:900px){.cbox{grid-template-columns:1fr}}
+footer{padding:26px 0;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{color:var(--blue);text-decoration:none;font-weight:500}
+</style>
+<section id="contact">
+  <div class="layer" id="cl3"></div>
+  <div class="wrap cbox">
+    <div class="rv">
+      <div class="cbig">Let's talk cloud.</div>
+      <p>Looking for a Cloud Engineer, Cloud Support or Cloud Operations role in Riyadh. Iqama transferable, available immediately.</p>
+    </div>
+    <div class="cards rv">
+      <div class="ck"><b>@</b><span><small>Email</small>junaidmohdjunaid28@gmail.com</span><button type="button" data-copy="junaidmohdjunaid28@gmail.com">Copy</button></div>
+      <div class="ck"><b>☎</b><span><small>Phone</small>+966 54 976 9283</span><button type="button" data-copy="+966549769283">Copy</button></div>
+      <a class="ck" href="https://www.linkedin.com/in/mohammed-junaid-221b7323b" target="_blank" rel="noopener"><b>in</b><span><small>LinkedIn</small>mohammed-junaid-221b7323b</span></a>
+      <a class="ck" href="https://github.com/MohammedJunaidspec" target="_blank" rel="noopener"><b>gh</b><span><small>GitHub</small>github.com/MohammedJunaidspec</span></a>
+      <div class="slide" id="slide" data-cursor="slide"><div class="sfill" id="sfill"></div><span class="stxt" id="stxt">Slide to say hello →</span><button class="knob" id="knob" type="button" aria-label="Email Mohammed Junaid: slide right, or press Enter">✉</button></div>
+      <p class="smsg" id="smsg"></p>
+    </div>
+  </div>
+</section>
+<footer><div class="wrap"><span>© 2026 Mohammed Junaid · Cloud Engineer · Riyadh</span><span><button class="kb" id="kb" type="button">⌨ Shortcuts &amp; gestures</button> · <a href="#home">Back to the sky ↑</a></span></div></footer>
+
+<div id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t" hidden><div id="sbk"></div><div id="spanel"><button id="grab" type="button" aria-label="Drag down to close"></button><button id="sx" type="button" aria-label="Close">×</button><div id="sbody"></div></div></div>
+
+<div id="help" role="dialog" aria-modal="true" aria-labelledby="hp-t" hidden><div class="hbk" id="hbk"></div><div class="hbox"><h3 id="hp-t">Shortcuts &amp; gestures</h3>
+<div class="hg"><span><kbd>1</kbd>–<kbd>6</kbd></span>Jump to a section<span><kbd>T</kbd></span>Switch day and night<span><kbd>←</kbd> <kbd>→</kbd></span>Skills and projects<span><kbd>Esc</kbd></span>Close panels<span>Drag the sun ↓</span>Night mode<span>Tap the sky</span>Make a cloud<span>Swipe the skills card</span>Next category<span>Drag &amp; throw</span>Skill network nodes<span>Drag projects</span>Scroll with momentum<span>Slide the envelope</span>Email me</div>
+<button class="btn p" id="hx" type="button">Got it</button></div></div>
+
+<div id="cur" aria-hidden="true"><span></span></div><div id="dot" aria-hidden="true"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fine=matchMedia('(pointer:fine)').matches;
+
+/* clouds */
+const cloud='<path d="M25 60a22 22 0 0 1 4-43 30 30 0 0 1 56-6 24 24 0 0 1 36 18 18 18 0 0 1-2 31z"/>';
+const mkClouds=(el,n,min,max,top)=>{el.innerHTML=Array.from({length:n},(_,i)=>{const w=min+Math.random()*(max-min),dur=60+Math.random()*80,del=-Math.random()*dur;
+ return `<svg class="cl" viewBox="0 0 130 64" style="width:${w}px;top:${top[0]+Math.random()*(top[1]-top[0])}%;animation-duration:${dur}s;animation-delay:${del}s">${cloud}</svg>`}).join('')};
+mkClouds($('#cl1'),5,120,200,[4,30]);mkClouds($('#cl2'),3,220,320,[8,38]);mkClouds($('#cl3'),5,160,300,[5,70]);
+
+/* skyline windows that light up at night */
+const wins=[];for(let i=0;i<70;i++){const x=60+Math.random()*1320,y=160+Math.random()*80;wins.push(`<rect x="${x|0}" y="${y|0}" width="4" height="6"/>`)}
+$('#wins').innerHTML=wins.join('');
+const night=()=>{const t=document.documentElement.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+const setWin=()=>{$('#wins').style.opacity=night()?'.9':'0'};setWin();
+new MutationObserver(setWin).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',setWin);
+
+/* parallax on pointer + scroll */
+const layers=$$('#home .layer');let px=0,py=0;
+const para=()=>{const sy=scrollY;layers.forEach(l=>{const d=+l.dataset.d||0;l.style.transform=`translate(${px*d}px,${py*d+sy*d*.02}px)`})};
+if(!still){addEventListener('pointermove',e=>{px=(e.clientX/innerWidth-.5);py=(e.clientY/innerHeight-.5);para()},{passive:true});addEventListener('scroll',para,{passive:true})}
+
+/* typing role */
+const roles=['Azure','Oracle Cloud (OCI)','Linux','VMware','Observability','Terraform'];
+if(!still){let r=0,c=roles[0].length,del=true;const el=$('#type');
+ const ty=()=>{const w=roles[r];if(del){c--;if(c<=0){del=false;r=(r+1)%roles.length}}else{c++;if(c>=roles[r].length){del=true;el.textContent=roles[r];return setTimeout(ty,1600)}}
+  el.textContent=roles[r].slice(0,Math.max(c,0))||'​';setTimeout(ty,del?45:85)};
+ setTimeout(ty,1800)}
+
+/* nav: hide on scroll down, progress, active link */
+let lastY=0;const secs=['about','skills','journey','projects','certs','contact'];
+addEventListener('scroll',()=>{const y=scrollY,h=document.documentElement;
+ $('#nav').classList.toggle('hide',y>lastY&&y>300&&!$('#links').classList.contains('open'));lastY=y;
+ $('#plane').style.width=(y/(h.scrollHeight-h.clientHeight)*100)+'%';
+ let a='';secs.forEach(id=>{const el=document.getElementById(id);if(y>=el.offsetTop-140)a=id});
+ $$('.links a').forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+a))},{passive:true});
+$('#menu').addEventListener('click',()=>$('#links').classList.toggle('open'));
+$('#links').addEventListener('click',e=>{if(e.target.tagName==='A')$('#links').classList.remove('open')});
+
+/* magnetic buttons */
+if(fine&&!still)$$('.mag').forEach(b=>{b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});b.addEventListener('pointerleave',()=>{b.style.transform=''})});
+
+/* reveal + counters */
+const revealObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');revealObs.unobserve(e.target)}}),{threshold:.12});
+$$('.rv').forEach(el=>revealObs.observe(el));
+const countObs=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,t=+el.dataset.n,s=el.dataset.s||'';let v=0;
+ const iv=setInterval(()=>{v++;el.textContent=v+(v>=t?s:'');if(v>=t)clearInterval(iv)},180);countObs.unobserve(el)}),{threshold:.6});
+$$('[data-n]').forEach(el=>countObs.observe(el));
+
+
+/* skills: tabs + swipe */
+const skills=[
+ ['Cloud platforms','Where I build and run workloads.',['Microsoft Azure','Oracle Cloud Infrastructure (OCI)','IaaS · PaaS · SaaS']],
+ ['Observability','Watching servers, networks and cloud services.',['SolarWinds','Dynatrace','Azure Monitor','Log Analytics','Alerts','Dashboards']],
+ ['Networking','The foundations under every cloud network.',['OSI model','TCP/IP','IP addressing','Subnetting','Routing','DNS','VNets / VCNs','NSGs']],
+ ['Security & identity','Who can do what, and keeping it that way.',['IAM','Entra ID','RBAC','Azure Policy','Active Directory','Linux hardening']],
+ ['Operating systems','Day-to-day server work.',['Red Hat Linux 7 / 8 / 9','CentOS Stream 9','Ubuntu','Windows Server','Windows 11']],
+ ['Automation & IaC','Repeatable setups instead of clicks.',['Terraform (init · plan · apply · destroy)','Bash shell scripting','Azure PowerShell (Az module)','Git','GitHub']],
+ ['Backup & DR','Getting data back when things go wrong.',['Azure Backup','Recovery Services vault','Disaster recovery planning']],
+ ['Virtualization','Labs and on-prem foundations.',['VMware vSphere','ESXi','vCenter','VMware Workstation','VirtualBox']]
+];
+let cur=0;
+$('#tabs').innerHTML=skills.map((s,i)=>`<button role="tab" data-i="${i}">${s[0]}</button>`).join('');
+$('#dots').innerHTML=skills.map(()=>'<i></i>').join('');
+const show=i=>{cur=(i+skills.length)%skills.length;const s=skills[cur];
+ $$('#tabs button').forEach((b,j)=>b.setAttribute('aria-selected',j===cur));
+ $$('#dots i').forEach((d,j)=>d.classList.toggle('on',j===cur));
+ $('#panel').innerHTML=`<h3>${s[0]}</h3><p>${s[1]}</p><div class="chips">${s[2].map((c,j)=>`<span style="animation-delay:${j*.05}s">${c}</span>`).join('')}</div>`;
+ const tb=$('#tabs'),bt=$$('#tabs button')[cur];tb.scrollTo({left:bt.offsetLeft-tb.clientWidth/2+bt.offsetWidth/2,behavior:still?'auto':'smooth'})};
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+$('#tabs').addEventListener('keydown',e=>{if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1)});
+const panel=$('#panel');let tx=null,tdx=0;
+panel.dataset.cursor='swipe';
+const fling=dir=>{if(still){show(cur+dir);return}
+ panel.animate([{transform:panel.style.transform||'none',opacity:1},{transform:`translateX(${-dir*120}%) rotate(${-dir*8}deg)`,opacity:0}],{duration:220,easing:'ease-in'}).onfinish=()=>{
+  show(cur+dir);panel.style.transform='';panel.animate([{transform:`translateX(${dir*60}%) rotate(${dir*5}deg)`,opacity:0},{transform:'none',opacity:1}],{duration:380,easing:'cubic-bezier(.2,.9,.3,1.2)'})};
+ try{navigator.vibrate&&navigator.vibrate(12)}catch(e){}};
+panel.addEventListener('pointerdown',e=>{if(e.button)return;tx=e.clientX;tdx=0;panel.setPointerCapture(e.pointerId);panel.style.transition='none'});
+panel.addEventListener('pointermove',e=>{if(tx===null)return;tdx=e.clientX-tx;if(Math.abs(tdx)>4)panel.style.transform=`translateX(${tdx*.6}px) rotate(${tdx/60}deg)`});
+const tend=()=>{if(tx===null)return;tx=null;if(Math.abs(tdx)>60)fling(tdx<0?1:-1);else{panel.style.transition='transform .5s cubic-bezier(.3,1.6,.5,1)';panel.style.transform=''}};
+panel.addEventListener('pointerup',tend);panel.addEventListener('pointercancel',tend);
+window.__skillFling=fling;
+show(0);
+
+/* journey: plane flies down the path */
+const jr=$('#jr'),stops=$$('.st');
+const fly=()=>{const r=jr.getBoundingClientRect(),vh=innerHeight;let p=(vh*.55-r.top)/r.height;p=Math.max(0,Math.min(1,p));
+ $('#jfill').style.height=(p*100)+'%';$('#jplane').style.top=(p*100)+'%';
+ stops.forEach(s=>{const b=s.getBoundingClientRect();s.classList.toggle('lit',b.top<vh*.55)})};
+addEventListener('scroll',fly,{passive:true});fly();
+
+/* projects: data, drag-to-scroll, tilt, progress */
+const IC={
+ eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+ az:'<path d="M4 20l6-16h4l6 16"/><path d="M7 14h10"/>',
+ tf:'<path d="M3 4l6 3.5v7L3 11z"/><path d="M10 8l6 3.5v7L10 15z"/><path d="M17 4l4 2.3v7L17 11z"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/>',
+ lock:'<rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>',
+ server:'<rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h.01M7 16.5h.01"/>'
+};
+const projects=[
+ ['eye','#7b4dff','Team project · ongoing','Real-time observability — SolarWinds & Dynatrace','Monitoring servers, networks and cloud services with a team, following a training plan with weekly progress updates to the team lead, and strengthening OSI, TCP/IP, subnetting and routing for network monitoring.',['SolarWinds','Dynatrace','Networking']],
+ ['az','#1f6fe5','Hands-on lab','Azure AZ-104 lab','Deployed Entra ID users and groups, RBAC roles and Azure Policy for access and governance; built VNets and NSGs, an nginx web server VM, alerts and Azure Backup.',['Entra ID','RBAC','Azure Policy','VNet / NSG','Azure Backup']],
+ ['tf','#5c4ee5','Infrastructure as Code','Azure landing zone with Terraform','Built, tested and destroyed an Azure landing zone baseline with Terraform init, plan, apply and destroy, keeping costs low.',['Terraform','Azure','Landing zone']],
+ ['globe','#e2412c','Architecture design','OCI migration & DR plan','A cloud migration and disaster-recovery plan on OCI for a Riyadh healthcare company: Riyadh as the primary region, Jeddah as the DR region.',['OCI','Disaster recovery','Riyadh · Jeddah']],
+ ['lock','#1fae6b','Security · automation','RHEL server hardening & Bash','Hardened a CentOS Stream 9 server with Bash scripts, raising the security audit score from 61% to 100%.',['Bash','CentOS Stream 9','Hardening']],
+ ['server','#f2a93b','Home lab','vSphere ESXi 8 lab','Built ESXi 8 and vCenter labs on VMware Workstation to practise virtual networking and storage.',['ESXi 8','vCenter','VMware Workstation']]
+];
+const track=$('#track');
+track.innerHTML=projects.map(p=>`<article class="pc"><div class="pi" style="background:${p[1]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[p[0]]}</svg></div><small>${p[2]}</small><h3>${p[3]}</h3><p>${p[4]}</p><div class="tg">${p[5].map(t=>`<span>${t}</span>`).join('')}</div></article>`).join('');
+const cards=$$('.pc');
+const step=()=>cards[0].offsetWidth+22;
+$('#next').addEventListener('click',()=>track.scrollBy({left:step(),behavior:'smooth'}));
+$('#prev').addEventListener('click',()=>track.scrollBy({left:-step(),behavior:'smooth'}));
+track.tabIndex=0;track.setAttribute('aria-label','Projects, use arrow keys');
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();track.scrollBy({left:step(),behavior:'smooth'})}if(e.key==='ArrowLeft'){e.preventDefault();track.scrollBy({left:-step(),behavior:'smooth'})}});
+const prog=()=>{const max=track.scrollWidth-track.clientWidth,f=max>0?track.scrollLeft/max:0;$('#pbar').style.width=(track.clientWidth/track.scrollWidth*100)+'%';$('#pbar').style.transform=`translateX(${f*(track.scrollWidth/track.clientWidth-1)*100}%)`};
+track.addEventListener('scroll',prog,{passive:true});addEventListener('resize',prog);prog();
+let dx0=null,sl0=0,moved=false,vel=0,lx=0,lt=0;
+track.dataset.cursor='drag';
+track.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;dx0=e.clientX;sl0=track.scrollLeft;moved=false;vel=0;lx=e.clientX;lt=performance.now();track.classList.add('drag')});
+addEventListener('pointermove',e=>{if(dx0===null)return;const d=e.clientX-dx0;if(Math.abs(d)>4)moved=true;track.scrollLeft=sl0-d;
+ const now=performance.now(),dt=now-lt||16;vel=.8*vel+.2*((e.clientX-lx)/dt*16);lx=e.clientX;lt=now});
+addEventListener('pointerup',()=>{if(dx0===null)return;dx0=null;
+ const coast=()=>{if(Math.abs(vel)<.6||still){track.classList.remove('drag');const i=Math.round(track.scrollLeft/step());track.scrollTo({left:i*step(),behavior:'smooth'});return}
+  track.scrollLeft-=vel;vel*=.94;requestAnimationFrame(coast)};coast()});
+track.addEventListener('click',e=>{if(moved){e.preventDefault();e.stopPropagation()}},true);
+const pts=[
+ ['Monitoring servers, networks and cloud services as part of a team','Following the team’s training plan with weekly progress updates to the team lead','Strengthening OSI, TCP/IP, subnetting and routing for network monitoring'],
+ ['Entra ID users and groups','RBAC roles and Azure Policy for access and governance','VNets and NSGs','An nginx web server on a virtual machine','Alerts and Azure Backup'],
+ ['Terraform init, plan, apply and destroy','An Azure landing zone baseline','Built, tested and destroyed to keep costs low'],
+ ['Migration and disaster-recovery plan for a Riyadh healthcare company','Riyadh as the primary region','Jeddah as the disaster-recovery region'],
+ ['CentOS Stream 9 server','Hardening automated with Bash scripts','Security audit score raised from 61% to 100%'],
+ ['ESXi 8 and vCenter on VMware Workstation','Practice with virtual networking and storage']];
+const sheet=$('#sheet'),spanel=$('#spanel');let lastFocus=null;
+const openSheet=i=>{const p=projects[i];lastFocus=document.activeElement;
+ $('#sbody').innerHTML=`<div class="pi" style="background:${p[1]}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[p[0]]}</svg></div><small>${p[2]}</small><h3 id="sh-t">${p[3]}</h3><p>${p[4]}</p><ul>${pts[i].map(x=>`<li>${x}</li>`).join('')}</ul><div class="tg">${p[5].map(t=>`<span>${t}</span>`).join('')}</div><a class="btn p" href="https://github.com/MohammedJunaidspec/cloud-engineer-portfolio" target="_blank" rel="noopener">Read the write-up on GitHub ↗</a>`;
+ sheet.hidden=false;requestAnimationFrame(()=>sheet.classList.add('on'));document.body.style.overflow='hidden';$('#sx').focus()};
+const closeSheet=()=>{if(sheet.hidden)return;sheet.classList.remove('on');spanel.style.transform='';document.body.style.overflow='';setTimeout(()=>{sheet.hidden=true},350);lastFocus&&lastFocus.focus()};
+window.__closeSheet=closeSheet;
+cards.forEach((c,i)=>{c.tabIndex=0;c.setAttribute('role','button');c.setAttribute('aria-label',projects[i][3]+' — open details');
+ c.insertAdjacentHTML('beforeend','<span class="more">Tap for details ↗</span>');
+ c.addEventListener('click',()=>{if(!moved)openSheet(i)});c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openSheet(i)}})});
+$('#sx').addEventListener('click',closeSheet);$('#sbk').addEventListener('click',closeSheet);
+let sy0=null,sdy=0;
+$('#grab').addEventListener('pointerdown',e=>{sy0=e.clientY;sdy=0;$('#grab').setPointerCapture(e.pointerId);spanel.style.transition='none'});
+$('#grab').addEventListener('pointermove',e=>{if(sy0===null)return;sdy=Math.max(0,e.clientY-sy0);spanel.style.transform=`translateY(${sdy}px)`});
+const gend=()=>{if(sy0===null)return;sy0=null;spanel.style.transition='';if(sdy>110)closeSheet();else spanel.style.transform=''};
+$('#grab').addEventListener('pointerup',gend);$('#grab').addEventListener('pointercancel',gend);
+if(fine&&!still)cards.forEach(c=>{c.addEventListener('pointermove',e=>{if(dx0!==null)return;const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;
+ c.style.transform=`perspective(900px) rotateY(${(x-.5)*10}deg) rotateX(${(.5-y)*10}deg)`;c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+ c.addEventListener('pointerleave',()=>{c.style.transform=''})});
+
+/* hardening gauge */
+const C=565.5,gfg=$('#gfg'),gnum=$('#gnum');
+const audit=()=>{gfg.style.transition='none';gfg.style.strokeDashoffset=C*(1-.61);gnum.textContent='61';void gfg.getBoundingClientRect();
+ setTimeout(()=>{gfg.style.transition='';gfg.style.strokeDashoffset=0;let v=61;const iv=setInterval(()=>{v++;gnum.textContent=v;if(v>=100)clearInterval(iv)},55)},700)};
+const gObs=new IntersectionObserver(es=>{if(es[0].isIntersecting){audit();gObs.disconnect()}},{threshold:.5});gObs.observe($('#hard'));
+$('#replay').addEventListener('click',audit);
+
+/* copy buttons */
+$$('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='Copied ✓'}catch(e){b.textContent='Select & copy'}setTimeout(()=>{b.textContent='Copy'},1800)}));
+
+if(still)$$('animateMotion').forEach(a=>a.remove());
+}
+</script>
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const root=document.documentElement;
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const fine=matchMedia('(pointer:fine)').matches;
+const buzz=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+let tt;const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),1800)};
+
+/* cloud-parting intro */
+const cur=$('#curtain');
+if(still)cur.remove();else{setTimeout(()=>cur.classList.add('open'),550);setTimeout(()=>cur.remove(),2000)}
+
+/* day / night */
+const isNight=()=>{const t=root.dataset.theme;return t?t==='dark':matchMedia('(prefers-color-scheme:dark)').matches};
+const setNight=(n,x,y)=>{const apply=()=>{root.dataset.theme=n?'dark':'light'};
+ if(document.startViewTransition&&!still){const vt=document.startViewTransition(apply);
+  vt.ready.then(()=>{const r=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));
+   root.animate({clipPath:[`circle(0px at ${x}px ${y}px)`,`circle(${r}px at ${x}px ${y}px)`]},{duration:800,easing:'cubic-bezier(.6,0,.2,1)',pseudoElement:'::view-transition-new(root)'})}).catch(()=>{})}
+ else apply();
+ toast(n?'Good night, Riyadh 🌙':'Good morning, Riyadh ☀️');buzz(15)};
+const toggle=(x=innerWidth-80,y=120)=>setNight(!isNight(),x,y);
+
+/* draggable sun */
+const sun=$('#sun'),hint=$('#hint');let s0=null,sd={x:0,y:0},sMoved=false;
+setTimeout(()=>hint.classList.add('on'),2200);setTimeout(()=>hint.classList.remove('on'),8000);
+sun.addEventListener('pointerdown',e=>{s0={x:e.clientX,y:e.clientY};sMoved=false;sun.setPointerCapture(e.pointerId);sun.classList.add('drag');hint.classList.remove('on')});
+sun.addEventListener('pointermove',e=>{if(!s0)return;sd={x:e.clientX-s0.x,y:e.clientY-s0.y};if(Math.hypot(sd.x,sd.y)>6)sMoved=true;sun.style.translate=`${sd.x}px ${sd.y}px`});
+const sEnd=e=>{if(!s0)return;s0=null;sun.classList.remove('drag');const r=sun.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+ if(!sMoved||Math.abs(sd.y)>90)toggle(cx,cy);sun.style.translate='';sd={x:0,y:0}};
+sun.addEventListener('pointerup',sEnd);sun.addEventListener('pointercancel',()=>{s0=null;sun.classList.remove('drag');sun.style.translate=''});
+sun.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sun.click()}});
+sun.addEventListener('click',e=>{if(e.detail===0){const r=sun.getBoundingClientRect();toggle(r.left+r.width/2,r.top+r.height/2)}});
+
+/* tap the sky → a new cloud drifts away */
+const home=$('#home');let puffs=0;
+const CL='<path d="M25 60a22 22 0 0 1 4-43 30 30 0 0 1 56-6 24 24 0 0 1 36 18 18 18 0 0 1-2 31z"/>';
+home.addEventListener('click',e=>{if(e.target.closest('a,button,.hero h1,.hero p,.badge')||puffs>8)return;
+ const r=home.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,w=80+Math.random()*80;
+ const c=document.createElementNS('http://www.w3.org/2000/svg','svg');c.setAttribute('viewBox','0 0 130 64');c.setAttribute('class','puff');c.innerHTML=CL;
+ c.style.cssText=`left:${x-w/2}px;top:${y-w/4}px;width:${w}px`;home.appendChild(c);puffs++;buzz(8);
+ const a=c.animate([{transform:'scale(.2)',opacity:0},{transform:'scale(1.1)',opacity:1,offset:.12},{transform:'scale(1)',opacity:1,offset:.2},{transform:`translate(${160+Math.random()*120}px,${-40-Math.random()*60}px) scale(1)`,opacity:0}],{duration:still?600:5200,easing:'ease-out'});
+ a.onfinish=()=>{c.remove();puffs--}});
+
+/* name letters: split, react to the pointer, bounce on tap */
+const chars=[];let li=0;
+$$('.hname .w').forEach(w=>{const t=w.textContent;w.textContent='';[...t].forEach(ch=>{const s=document.createElement('span');s.className='ch';s.textContent=ch;s.style.animationDelay=(.15+li*.045)+'s';li++;
+ s.addEventListener('animationend',()=>{s.style.animation='none';s.style.opacity=1;s.style.transform='none'},{once:true});
+ s.addEventListener('click',()=>{s.animate([{transform:'translateY(0)'},{transform:'translateY(-40%) rotate(-12deg)'},{transform:'translateY(0)'}],{duration:500,easing:'cubic-bezier(.3,1.6,.5,1)'});buzz(6)});
+ w.appendChild(s);chars.push(s)})});
+let pmx=-999,pmy=-999,raf=0;
+const lift=()=>{raf=0;chars.forEach(c=>{if(c.style.animation!=='none')return;const r=c.getBoundingClientRect(),d=Math.hypot(pmx-(r.left+r.width/2),pmy-(r.top+r.height/2));
+ if(d<150){const k=1-d/150;c.style.transform=`translateY(${-k*22}px) rotate(${(pmx<r.left?-1:1)*k*6}deg) scale(${1+k*.08})`;c.style.color=d<55?'var(--coral)':''}else if(c.style.transform!=='none'){c.style.transform='none';c.style.color=''}})};
+if(fine&&!still)home.addEventListener('pointermove',e=>{pmx=e.clientX;pmy=e.clientY;if(!raf)raf=requestAnimationFrame(lift)});
+home.addEventListener('pointerleave',()=>{pmx=pmy=-999;lift()});
+
+/* hero fades and floats up as you scroll */
+const hero=$('.hero');
+if(!still)addEventListener('scroll',()=>{const y=scrollY;if(y<innerHeight){hero.style.transform=`translateY(${y*.3}px)`;hero.style.opacity=Math.max(0,1-y/(innerHeight*.75))}},{passive:true});
+
+/* headings decode when they appear */
+const glyph='01<>/{}#$%&*+=ABCDEFXYZ';
+const scramble=el=>{const fin=el.textContent;let f=0;const total=22;
+ const iv=setInterval(()=>{f++;el.textContent=[...fin].map((ch,i)=>ch===' '?' ':(i<fin.length*f/total?ch:glyph[Math.random()*glyph.length|0])).join('');if(f>=total){clearInterval(iv);el.textContent=fin}},32)};
+const hObs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!still)scramble(e.target);hObs.unobserve(e.target)}}),{threshold:.6});
+$$('section h2').forEach(h=>hObs.observe(h));
+
+/* nav: sliding pill */
+const pill=$('#pill'),links=$('#links');
+const pillTo=a=>{if(!a){pill.style.opacity=0;return}pill.style.opacity=1;pill.style.left=a.offsetLeft+'px';pill.style.width=a.offsetWidth+'px'};
+$$('#links a').forEach(a=>a.addEventListener('pointerenter',()=>pillTo(a)));
+links.addEventListener('pointerleave',()=>pillTo($('#links a.on')));
+addEventListener('scroll',()=>{if(!links.matches(':hover'))pillTo($('#links a.on'))},{passive:true});
+
+/* custom cursor with context labels */
+if(fine&&!still){root.classList.add('fine');const c=$('#cur'),d=$('#dot'),lab=$('#cur span');let x=innerWidth/2,y=innerHeight/2,cx=x,cy=y;
+ addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;d.style.transform=`translate(${x}px,${y}px)`;
+  const t=e.target.closest('[data-cursor]'),h=e.target.closest('a,button,.pc,[role=tab]');
+  c.classList.toggle('big',!!t&&!h);lab.textContent=t&&!h?t.dataset.cursor:'';c.classList.toggle('hov',!!h)},{passive:true});
+ addEventListener('pointerdown',()=>c.classList.add('down'));addEventListener('pointerup',()=>c.classList.remove('down'));
+ document.addEventListener('pointerleave',()=>{c.style.opacity=0;d.style.opacity=0});document.addEventListener('pointerenter',()=>{c.style.opacity='';d.style.opacity=''});
+ const loop=()=>{cx+=(x-cx)*.18;cy+=(y-cy)*.18;c.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)};loop()}
+
+/* ripple on buttons */
+document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.tabs button,.arrows button,.kb');if(!b||still)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height);
+ const sp=document.createElement('span');sp.className='rip';sp.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),650)});
+
+/* skill network: spring physics you can grab and throw */
+const cv=$('#graph'),ctx=cv.getContext('2d'),orb=$('#orbit');
+const probe=document.createElement('div');probe.className='probe';probe.innerHTML=['--blue','--sand','--coral','--ink','--card','--line','--mut'].map(v=>`<i style="color:var(${v})"></i>`).join('');document.body.appendChild(probe);
+let col={};const readCol=()=>{const k=['blue','sand','coral','ink','card','line','mut'];[...probe.children].forEach((i,n)=>col[k[n]]=getComputedStyle(i).color)};readCol();
+new MutationObserver(readCol).observe(root,{attributes:true,attributeFilter:['data-theme']});matchMedia('(prefers-color-scheme:dark)').addEventListener('change',readCol);
+const names=['Azure','OCI','Linux','VMware','Terraform','Dynatrace','SolarWinds','Bash','IAM','Networking','Backup'];
+const N=[{t:'Cloud',core:1,r:52}].concat(names.map(t=>({t,r:0})));
+const links2=names.map((_,i)=>[0,i+1]).concat([[1,5],[2,9],[3,8],[4,1],[6,7],[10,1],[9,4],[11,2]]);
+let W=0,H=0,dpr=1;
+const size=()=>{const r=orb.getBoundingClientRect();W=r.width;H=r.height;dpr=Math.min(devicePixelRatio||1,2);cv.width=W*dpr;cv.height=H*dpr;
+ ctx.font='600 14px Outfit, system-ui, sans-serif';N.forEach((n,i)=>{if(!n.core)n.r=Math.max(30,ctx.measureText(n.t).width/2+14);if(n.x===undefined){const a=i/ (N.length-1)*Math.PI*2;n.x=i?W/2+Math.cos(a)*W*.36:W/2;n.y=i?H/2+Math.sin(a)*H*.36:H/2;n.vx=n.vy=0}})};
+new ResizeObserver(size).observe(orb);size();
+let grab=null,gmx=0,gmy=0,pvx=0,pvy=0,hov=-1,packets=links2.map(()=>Math.random()),spin=0,visible=false;
+const hit=(x,y)=>{for(let i=N.length-1;i>=0;i--){const n=N[i];if(Math.hypot(x-n.x,y-n.y)<n.r)return i}return -1};
+const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{const[x,y]=pos(e),i=hit(x,y);if(i<0)return;grab=i;gmx=x;gmy=y;pvx=pvy=0;cv.setPointerCapture(e.pointerId);cv.classList.add('drag');buzz(8)});
+cv.addEventListener('pointermove',e=>{const[x,y]=pos(e);if(grab!==null){pvx=x-gmx;pvy=y-gmy;gmx=x;gmy=y}else{hov=hit(x,y);cv.style.cursor=hov>=0?'grab':'default'}});
+const gUp=()=>{if(grab===null)return;const n=N[grab];n.vx=pvx*1.4;n.vy=pvy*1.4;grab=null;cv.classList.remove('drag')};
+cv.addEventListener('pointerup',gUp);cv.addEventListener('pointercancel',gUp);
+new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)tick()},{threshold:0}).observe(orb);
+const rr=(x,y,w,h,r)=>{ctx.beginPath();ctx.roundRect?ctx.roundRect(x,y,w,h,r):ctx.rect(x,y,w,h)};
+function tick(){if(!visible)return;
+ const cx=W/2,cy=H/2,L1=Math.min(W,H)*.34,L2=Math.min(W,H)*.42;
+ if(!still)spin+=.0025;
+ N.forEach((n,i)=>{if(i===grab){n.vx=(gmx-n.x)*.5;n.vy=(gmy-n.y)*.5}
+  else if(n.core){n.vx+=(cx-n.x)*.02;n.vy+=(cy-n.y)*.02}
+  else{const c=N[0],dx=n.x-c.x,dy=n.y-c.y,d=Math.hypot(dx,dy)||1,L=i%2?L1:L2,f=(d-L)*.012;n.vx-=dx/d*f;n.vy-=dy/d*f;
+   if(!still){n.vx+=-dy/d*.06;n.vy+=dx/d*.06}}
+  for(let j=i+1;j<N.length;j++){const m=N[j],dx=m.x-n.x,dy=m.y-n.y,d=Math.hypot(dx,dy)||1,min=n.r+m.r+10;if(d<min){const f=(min-d)/d*.25;n.vx-=dx*f;n.vy-=dy*f;m.vx+=dx*f;m.vy+=dy*f}}});
+ N.forEach((n,i)=>{n.vx*=.86;n.vy*=.86;n.x+=n.vx;n.y+=n.vy;n.x=Math.max(n.r,Math.min(W-n.r,n.x));n.y=Math.max(n.r,Math.min(H-n.r,n.y))});
+ ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+ links2.forEach(([a,b],k)=>{const A=N[a],B=N[b];ctx.strokeStyle=col.line;ctx.lineWidth=a===0?2:1.2;ctx.setLineDash(a===0?[]:[4,6]);ctx.beginPath();ctx.moveTo(A.x,A.y);ctx.lineTo(B.x,B.y);ctx.stroke();
+  if(!still)packets[k]=(packets[k]+.006)%1;const t=packets[k];ctx.setLineDash([]);ctx.fillStyle=k%3?col.blue:col.coral;ctx.beginPath();ctx.arc(A.x+(B.x-A.x)*t,A.y+(B.y-A.y)*t,3,0,7);ctx.fill()});
+ N.forEach((n,i)=>{const on=i===hov||i===grab;
+  if(n.core){const g=ctx.createLinearGradient(n.x-n.r,n.y-n.r,n.x+n.r,n.y+n.r);g.addColorStop(0,col.blue);g.addColorStop(1,col.sand);ctx.shadowColor=col.blue;ctx.shadowBlur=30;ctx.fillStyle=g;ctx.beginPath();ctx.arc(n.x,n.y,n.r*(on?1.06:1),0,7);ctx.fill();ctx.shadowBlur=0;
+   ctx.fillStyle='#fff';ctx.font='800 24px Outfit, system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n.t,n.x,n.y+1);return}
+  const w=n.r*2,h=40,s=on?1.08:1;ctx.save();ctx.translate(n.x,n.y);ctx.scale(s,s);ctx.shadowColor='rgba(10,40,90,.25)';ctx.shadowBlur=on?24:12;ctx.shadowOffsetY=6;
+  ctx.fillStyle=col.card;rr(-w/2,-h/2,w,h,20);ctx.fill();ctx.shadowColor='transparent';ctx.strokeStyle=on?col.blue:col.line;ctx.lineWidth=1.5;ctx.stroke();
+  ctx.fillStyle=col.ink;ctx.font='600 14px Outfit, system-ui, sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(n.t,0,1);ctx.restore()});
+ requestAnimationFrame(tick)}
+
+/* contact: slide to say hello */
+const sl=$('#slide'),kn=$('#knob'),sf=$('#sfill'),st=$('#stxt'),sm=$('#smsg');let k0=null,kx=0;
+const maxX=()=>sl.clientWidth-64;
+const done=()=>{kn.style.transform=`translateX(${maxX()}px)`;sf.style.width='100%';st.textContent='Opening your email…';buzz([10,40,20]);
+ sm.textContent='If nothing opened, write to junaidmohdjunaid28@gmail.com';location.href='mailto:junaidmohdjunaid28@gmail.com?subject='+encodeURIComponent('Hello from your portfolio');
+ setTimeout(()=>{kn.style.transform='';sf.style.width='';st.textContent='Slide to say hello →'},2600)};
+kn.addEventListener('pointerdown',e=>{k0=e.clientX;kx=0;kn.setPointerCapture(e.pointerId);kn.classList.add('drag')});
+kn.addEventListener('pointermove',e=>{if(k0===null)return;kx=Math.max(0,Math.min(maxX(),e.clientX-k0));kn.style.transform=`translateX(${kx}px)`;sf.style.width=(kx+64)+'px'});
+const kEnd=()=>{if(k0===null)return;k0=null;kn.classList.remove('drag');if(kx>maxX()*.85)done();else{kn.style.transform='';sf.style.width=''}};
+kn.addEventListener('pointerup',kEnd);kn.addEventListener('pointercancel',kEnd);
+kn.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();done()}});
+
+/* copy buttons → toast */
+$$('[data-copy]').forEach(b=>b.addEventListener('click',()=>toast('Copied to clipboard ✓')));
+
+/* help dialog + keyboard shortcuts */
+const help=$('#help');let hpFocus=null;
+const openHelp=()=>{hpFocus=document.activeElement;help.hidden=false;$('#hx').focus()};
+const closeHelp=()=>{if(help.hidden)return;help.hidden=true;hpFocus&&hpFocus.focus()};
+$('#kb').addEventListener('click',openHelp);$('#hx').addEventListener('click',closeHelp);$('#hbk').addEventListener('click',closeHelp);
+const order=['about','skills','journey','projects','certs','contact'];
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;
+ if(e.key==='Escape'){closeHelp();window.__closeSheet&&window.__closeSheet();return}
+ if(!help.hidden||!$('#sheet').hidden)return;
+ if(e.key==='?'||(e.key==='/'&&e.shiftKey)){openHelp();return}
+ if(e.key==='t'||e.key==='T'){toggle();return}
+ if(/^[1-6]$/.test(e.key)){document.getElementById(order[+e.key-1]).scrollIntoView({behavior:still?'auto':'smooth'});return}
+ const sk=$('#skills').getBoundingClientRect();if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&sk.top<innerHeight*.5&&sk.bottom>innerHeight*.5&&document.activeElement===document.body){window.__skillFling(e.key==='ArrowRight'?1:-1)}});
+}
+</script>
+</body>
+</html>
